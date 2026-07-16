@@ -16,10 +16,8 @@ public class DriverFactory {
     public static WebDriver setBrowser(String browser) throws IOException, InterruptedException {
         if (browser.equals("chrome")) {
             driver = new ChromeDriver();
-
         } else if (browser.equals("edge")) {
             driver = new EdgeDriver();
-
         } else if (browser.equals("firefox")) {
             driver = new FirefoxDriver();
         }

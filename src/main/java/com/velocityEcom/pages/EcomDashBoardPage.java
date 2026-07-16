@@ -1,5 +1,8 @@
 package com.velocityEcom.pages;
 
+import com.velocityEcom.driverfactory.DriverFactory;
+import com.velocityEcom.utils.Utility;
+import org.openqa.selenium.DeviceRotation;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -16,20 +19,23 @@ public class EcomDashBoardPage {
     @FindBy(xpath = "(//div[@class='stat-value'])[4]")
     private WebElement pendingOrders;
     @FindBy(xpath = "(//div[@class='stat-value'])[5]")
-    private WebElement backorders;
+    private WebElement totalRevenue;
+    @FindBy(xpath = "(//div[@class='stat-value'])[6]")
+    private WebElement backOrder;
 
     //constructor
     public EcomDashBoardPage(WebDriver driver) {
         PageFactory.initElements(driver, this);
     }
     //methods
-
     public String getTotalOrders() {
+        Utility.scrollIntoView(DriverFactory.getDriver(), totalOrders);
         System.out.println("getting  totalOrders");
         return totalOrders.getText();
     }
 
     public String getTotalProducts() {
+        Utility.scrollIntoView(DriverFactory.getDriver(), totalProducts);
         System.out.println("getting total products");
         return totalProducts.getText();
     }

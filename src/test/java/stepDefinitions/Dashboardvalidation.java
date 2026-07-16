@@ -1,13 +1,17 @@
 package stepDefinitions;
 
 import com.velocityEcom.driverfactory.DriverFactory;
+import com.velocityEcom.pages.EcomDashBoardPage;
 import com.velocityEcom.pages.EcomLoginPage;
 import io.cucumber.java.en.*;
 import org.testng.Assert;
+import org.testng.Reporter;
+import org.testng.asserts.SoftAssert;
 
 public class Dashboardvalidation {
     EcomLoginPage ecomLoginPage = new EcomLoginPage(DriverFactory.getDriver());
-
+    EcomDashBoardPage ecomDashBoardPage = new EcomDashBoardPage(DriverFactory.getDriver());
+    SoftAssert softAssert= new SoftAssert();
     @Given("user clicks on admin button of VelocityEcom application")
     public void user_clicks_on_admin_button_of_velocity_ecom_application() {
         ecomLoginPage.clickOnAdminButton();
@@ -26,11 +30,22 @@ public class Dashboardvalidation {
     @When("user clicks on access dashboard button on VelocityEcom application")
     public void user_clicks_on_access_dashboard_button_on_velocity_ecom_application() throws InterruptedException {
         ecomLoginPage.clickOnAccessDashBoardButton();
-        Assert.fail();
+      //  Assert.fail();
     }
 
     @Then("user navigates to dashboard and validate details")
-    public void user_navigates_to_dashboard_and_validate_details() {
+    public void user_navigates_to_dashboard_and_validate_details() throws InterruptedException {
+        Thread.sleep(5000);
+        //getTotal orders
+        String actualTotalOrders = ecomDashBoardPage.getTotalOrders();
+        //getTotal products
+        String actualTotalProducts = ecomDashBoardPage.getTotalProducts();
+        Reporter.log("total orders are " + actualTotalOrders, true);
+        Reporter.log("total products are " + actualTotalProducts, true);
+        softAssert.assertNull(actualTotalOrders,"actual total orders are null, TC failed");
+        softAssert.assertNull(actualTotalProducts,"actual total products are null, TC failed");
+        softAssert.assertAll();
+
 
 
     }
