@@ -14,7 +14,7 @@ import java.util.Properties;
 
 public class Utility {
     public static String readDataFromPropertiesFile(String key) throws IOException {
-        FileInputStream myFile = new FileInputStream("C:\\Users\\yogendra\\IdeaProjects\\24thJanEcomBDD\\src\\main\\resources\\config.properties");
+        FileInputStream myFile = new FileInputStream(System.getProperty("user.dir") + "/src/main/resources/config.properties");
         Properties properties = new Properties();
         properties.load(myFile);
         System.out.println("reading data from properties file " + key);
@@ -23,7 +23,7 @@ public class Utility {
     }
 
     public static String readDataFromExcel(int row, int cell) throws IOException {
-        FileInputStream myFile = new FileInputStream("D:\\VCITY\\Java Class\\24th Jan 26\\test.xlsx");
+        FileInputStream myFile = new FileInputStream(System.getProperty("user.dir") + "/src/main/resources/TestData.xlsx");
         String value = WorkbookFactory.create(myFile).getSheet("Sheet6").getRow(row).getCell(cell).getStringCellValue();
         System.out.println("Reading data from excel sheet row " + row + " cell " + cell);
         return value;
